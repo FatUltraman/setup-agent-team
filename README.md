@@ -1,5 +1,7 @@
 # AI 开发团队（setup-agent-team）
 
+**简体中文** · [English](./readmes/README.en.md) · [日本語](./readmes/README.ja.md) · [Русский](./readmes/README.ru.md) · [한국어](./readmes/README.ko.md)
+
 ![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.0.0](https://img.shields.io/badge/Workflow-1.0.0-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
 
 让 Codex 把读项目、写代码和验收分给不同的代理。你只和主会话交流。
@@ -316,7 +318,7 @@ Skill 要求保留已有指令并做必要补充。所需修改与未完成的�
 
 ## 来源与致谢
 
-团队分工、独立验收和改进试验参考了 [@beamnxw 的 Agent Engineering 提示词](https://x.com/beamnxw/status/2134315211058282628)。本项目将工作流整理成可重用的 Codex Skill，并补充已有项目交接和增量更新。README 的组织方式参考了 [LifelongLazyLearner/qu-ai-wei](https://github.com/LifelongLazyLearner/qu-ai-wei)。
+团队分工、独立验收和改进试验参考了 [@beamnxw 的 Agent Engineering 提示词](https://x.com/beamnxw/status/2134315211058282628)。本项目将工作流整理成可重用的 Codex Skill，并补充已有项目交接和增量更新。
 
 完整指令见 [SKILL.md](./SKILL.md)。本仓库原创内容的许可见 [LICENSE](./LICENSE)，外部参考资料由各自作者提供。
 
