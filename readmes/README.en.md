@@ -10,24 +10,22 @@ Give code exploration, implementation, and verification to different Codex agent
 
 [Install](#install) · [New projects](#new-projects) · [Existing projects](#existing-projects) · [How it works](#how-it-works) · [Update](#update)
 
-## A bug that slips through
+## Why do React results show up when I search for Vue?
 
-> Add an Excel export button to the search page. Export the records that match the current filters.
+Imagine you're building a documentation site and get this bug report.
 
-The build passes. The button works. The file opens. The page shows **36 records**, but the spreadsheet contains **12,000**.
+> I searched for React, then quickly switched to Vue. The Vue results appeared for a moment, then the list switched back to React. Can you fix it?
 
-Who catches that?
+Each search works on its own. Both requests return `200 OK`. The trick to reproducing the bug is to **make the first request finish last**.
 
-| Role | What they do on this task |
+| Role | What they do |
 | --- | --- |
-| Lead · Main chat | Confirm what belongs in the export, coordinate the work, and report the results |
-| Scout | Find the filter logic and identify the data the export should use |
-| Builder | Implement the export |
-| Verifier | Define the acceptance checks before coding, then export from the page and open the file |
+| Lead · Main chat | Confirm the expected behavior with you and limit the fix to the frontend search component |
+| Scout | Trace the path from the search box to the code that updates the list and find where a stale response can overwrite newer results |
+| Verifier | Write the steps to reproduce the bug, run them on the original page, then independently repeat them after the fix |
+| Builder | Give each request a sequence number so only the latest request can update the list |
 
-Even a spreadsheet with 36 rows could contain the wrong records. The Verifier should compare the record IDs in the spreadsheet with those on the page.
-
-This example is hypothetical. To try the workflow in your own project, pick a starting point below.
+**Would a 300 ms debounce fix it?** Once the React request is in flight, debouncing can't control when it returns. To test the fix, wait for the page to show Vue results, then release the React response. The list should still show Vue results.
 
 ## Install
 
@@ -179,9 +177,10 @@ Test by double-clicking Save in the UI and counting the new rows in the database
 **Get an independent check**
 
 ```text
-Ask team_verifier to check the export independently.
-Compare record IDs in the filtered results and the exported file.
-List the checks you ran and any you couldn't run.
+Ask team_verifier to verify the fix independently through the search page.
+Search for React. Once the request goes out, switch to Vue.
+Return the Vue response first and the React response last.
+Report what the page showed after each response and which checks you couldn't run.
 ```
 
 ## How it works
