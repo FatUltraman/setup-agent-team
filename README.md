@@ -1,3 +1,5 @@
+![你 + Codex，就是一支完整的 AI 开发团队](./assets/banner-zh-CN.png)
+
 # AI 开发团队（setup-agent-team）
 
 **简体中文** · [English](./readmes/README.en.md) · [日本語](./readmes/README.ja.md) · [Русский](./readmes/README.ru.md) · [한국어](./readmes/README.ko.md)

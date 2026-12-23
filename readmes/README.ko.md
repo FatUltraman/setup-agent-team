@@ -1,3 +1,5 @@
+![당신 + Codex, 둘이면 AI 개발팀 완성](../assets/banner-ko.png)
+
 # AI 개발팀 (setup-agent-team)
 
 [简体中文](../README.md) · [English](./README.en.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · **한국어**

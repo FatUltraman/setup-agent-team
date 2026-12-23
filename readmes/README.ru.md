@@ -1,3 +1,5 @@
+![Вы + Codex — целая команда ИИ-разработчиков.](../assets/banner-ru.png)
+
 # Команда ИИ-агентов для разработки (setup-agent-team)
 
 [简体中文](../README.md) · [English](./README.en.md) · [日本語](./README.ja.md) · **Русский** · [한국어](./README.ko.md)
