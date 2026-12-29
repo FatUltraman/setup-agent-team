@@ -4,7 +4,7 @@
 
 [简体中文](../README.md) · **English** · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [한국어](./README.ko.md)
 
-![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.0.0](https://img.shields.io/badge/Workflow-1.0.0-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
+![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.1.0](https://img.shields.io/badge/Workflow-1.1.0-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
 
 Give code exploration, implementation, and verification to different Codex agents. You work with one main chat.
 
@@ -38,7 +38,7 @@ Send this in a Codex chat.
 ```text
 Install setup-agent-team from https://github.com/FatUltraman/setup-agent-team
 as a user-level skill available to all projects.
-Verify the installation. Do not set up a team in any project yet.
+Verify that both SKILL.md and references/git.md are installed. Do not set up a team in any project yet.
 ```
 
 ### Use Git
@@ -51,14 +51,21 @@ git clone https://github.com/FatUltraman/setup-agent-team.git "$HOME/.agents/ski
 
 ### Install manually
 
-Download the raw [SKILL.md](../SKILL.md) file. Create any missing directories and save the file here.
+Download `setup-agent-team.zip` from [Releases](https://github.com/FatUltraman/setup-agent-team/releases) for v1.1.0 or later. Extract the entire `setup-agent-team` folder to the location shown below. If the package is unavailable, save [SKILL.md](../SKILL.md) and [references/git.md](../references/git.md) using the same layout.
 
-| System | File location |
+| System | Installed folder |
 | --- | --- |
-| Windows | `%USERPROFILE%\.agents\skills\setup-agent-team\SKILL.md` |
-| macOS / Linux | `~/.agents/skills/setup-agent-team/SKILL.md` |
+| Windows | `%USERPROFILE%\.agents\skills\setup-agent-team` |
+| macOS / Linux | `~/.agents/skills/setup-agent-team` |
 
-The skill consists of one English instruction file. It needs no Python or Node.js installation of its own. Your project still needs its usual development tools.
+```text
+setup-agent-team/
+├── SKILL.md
+└── references/
+    └── git.md
+```
+
+The skill reads the Git rules only when needed. It requires no extra Python or Node.js installation. Your project still needs its usual development tools.
 
 Type `$setup-agent-team` in Codex and check that you can select it. Restart Codex if it doesn't appear. If you've installed it before, check the old location to avoid duplicate entries. See [Codex Skills](https://learn.chatgpt.com/docs/build-skills).
 
@@ -246,6 +253,10 @@ Installing the skill and setting up a project are separate steps. During setup, 
 | `docs/agent-team.md` | Handbook, workflow version, project context, and handoff |
 | `RUN.md` | Roles used, commands, results, and checks skipped |
 
+Setup and updates check for Git. If it's unavailable, Codex tells you once and continues without asking you to install it. Local version control is opt-in per project. For an existing project with no commit history, the team first saves a snapshot. If a repository has pending changes, you choose how to handle them first.
+
+When enabled, the main chat commits verified setup, workflow updates, and individual tasks separately. It never pushes to GitHub automatically. `RUN.md` stays local by default. Existing tracking rules are preserved.
+
 Each project maintains its own files. Before publishing, review handoffs and run logs for credentials, customer data, and internal paths.
 
 ## Update
@@ -256,7 +267,7 @@ Each project maintains its own files. Before publishing, review handoffs and run
 git -C "$HOME/.agents/skills/setup-agent-team" pull --ff-only
 ```
 
-For manual installs, download the new [SKILL.md](../SKILL.md) and review the differences before replacing your copy.
+For a manual update, put `SKILL.md` and `references/git.md` from the same version in your existing installation. Preserve local edits. When upgrading from v1.0.0, add the `references` subfolder.
 
 **Choose which projects to update.** Updating the local skill leaves existing projects untouched. Open a target project and send this prompt.
 
@@ -322,7 +333,7 @@ Issues and pull requests are welcome, especially for missing context during onbo
 
 The division of roles, independent verification, and workflow experiments draw on [@beamnxw's Agent Engineering prompt](https://x.com/beamnxw/status/2134315211058282628). This project packages the workflow as a reusable Codex skill and adds handoffs for existing projects and incremental updates.
 
-See [SKILL.md](../SKILL.md) for the full instructions and [LICENSE](../LICENSE) for the original material in this repository. External references belong to their respective authors.
+See [SKILL.md](../SKILL.md) and the [Git reference](../references/git.md) for the instructions. [LICENSE](../LICENSE) covers original material in this repository. External references belong to their respective authors.
 
 - [OpenAI · Agent Skills](https://learn.chatgpt.com/docs/build-skills)
 - [OpenAI · Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)

@@ -4,7 +4,7 @@
 
 [简体中文](../README.md) · [English](./README.en.md) · **日本語** · [Русский](./README.ru.md) · [한국어](./README.ko.md)
 
-![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.0.0](https://img.shields.io/badge/Workflow-1.0.0-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
+![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.1.0](https://img.shields.io/badge/Workflow-1.1.0-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
 
 コードの調査、実装、検証をそれぞれ別の Codex エージェントに任せます。あなたがやり取りするのはメインのチャットだけです。
 
@@ -38,7 +38,7 @@
 ```text
 https://github.com/FatUltraman/setup-agent-team から
 setup-agent-team を全プロジェクトで使えるユーザースキルとしてインストールしてください。
-インストール結果を確認し、まだどのプロジェクトでもチームを作成しないでください。
+SKILL.md と references/git.md が両方あることを確認し、まだどのプロジェクトでもチームを作成しないでください。
 ```
 
 ### Git を使う
@@ -51,14 +51,21 @@ git clone https://github.com/FatUltraman/setup-agent-team.git "$HOME/.agents/ski
 
 ### 手動でインストールする
 
-[SKILL.md](../SKILL.md) の Raw ファイルをダウンロードし、次の場所に保存します。必要に応じてフォルダーを作成してください。
+[Releases](https://github.com/FatUltraman/setup-agent-team/releases) から v1.1.0 以降の `setup-agent-team.zip` をダウンロードし、展開した `setup-agent-team` フォルダーを下表の場所に配置します。パッケージがない場合は、[SKILL.md](../SKILL.md) と [references/git.md](../references/git.md) を下記の構成で保存してください。
 
-| OS | 保存先 |
+| OS | インストール後のフォルダー |
 | --- | --- |
-| Windows | `%USERPROFILE%\.agents\skills\setup-agent-team\SKILL.md` |
-| macOS / Linux | `~/.agents/skills/setup-agent-team/SKILL.md` |
+| Windows | `%USERPROFILE%\.agents\skills\setup-agent-team` |
+| macOS / Linux | `~/.agents/skills/setup-agent-team` |
 
-スキル本体は英語の指示ファイル 1 つだけです。スキル用に Python や Node.js を追加する必要はありません。開発には各プロジェクトの実行環境が必要です。
+```text
+setup-agent-team/
+├── SKILL.md
+└── references/
+    └── git.md
+```
+
+Git の手順は必要なときだけ読み込みます。スキル用に Python や Node.js を追加する必要はありません。開発には各プロジェクトの実行環境が必要です。
 
 Codex の入力欄に `$setup-agent-team` と入力し、候補に出るか確認します。表示されないときは Codex を再起動してください。以前にインストールしたことがある場合は、重複を避けるため既存の保存先を確認しましょう。詳しくは [Codex Skills のドキュメント](https://learn.chatgpt.com/docs/build-skills)をご覧ください。
 
@@ -246,6 +253,10 @@ Builder は実装を担当し、合格条件や独立検証用のテストデー
 | `docs/agent-team.md` | 手引き、バージョン、背景、引き継ぎ |
 | `RUN.md` | 実行した役割、コマンド、結果、未実施の確認 |
 
+初期設定と更新の際に Git が使えるか確認します。使えない場合はその旨を伝えて処理を続け、インストールは勧めません。ローカルでのバージョン管理はプロジェクトごとに同意を得て有効にします。既存のプロジェクトにコミット履歴がなければ、まず導入前の状態を保存します。リポジトリに未コミットの変更がある場合は、先に扱いを確認します。
+
+有効にすると、メインチャットが検証済みの初期設定、ワークフローの更新、各タスクを個別にコミットします。GitHub への自動プッシュは行いません。`RUN.md` は既定でローカルにのみ保存し、既存の追跡ルールは維持します。
+
 各プロジェクトで個別に管理します。公開する前に引き継ぎ文書と実行記録を読み、認証情報、顧客情報、内部パスを取り除いてください。
 
 ## 更新
@@ -256,7 +267,7 @@ Builder は実装を担当し、合格条件や独立検証用のテストデー
 git -C "$HOME/.agents/skills/setup-agent-team" pull --ff-only
 ```
 
-手動でインストールした場合は、新しい [SKILL.md](../SKILL.md) をダウンロードし、差分を確認してから更新します。
+手動で更新する場合は、ローカルの変更を残し、同じバージョンの `SKILL.md` と `references/git.md` を既存のインストール先に配置します。v1.0.0 からの更新では `references` フォルダーを追加してください。
 
 **次に更新対象のプロジェクトを選びます。** スキルを更新するだけでは、導入済みのプロジェクトは変わりません。対象のプロジェクトを開いて次の文を送ります。
 
@@ -322,7 +333,7 @@ Codex のプロジェクト指示とカスタムエージェントの仕組み�
 
 役割分担、独立検証、改善の比較試験は [@beamnxw 氏の Agent Engineering プロンプト](https://x.com/beamnxw/status/2134315211058282628)を参考にしました。再利用できる Codex スキルにまとめ、既存プロジェクトの引き継ぎと差分更新を追加しました。
 
-指示の全文は [SKILL.md](../SKILL.md)、本リポジトリの独自の内容に適用されるライセンスは [LICENSE](../LICENSE) をご覧ください。外部資料の権利はそれぞれの著作者に帰属します。
+手順は [SKILL.md](../SKILL.md) と [Git の参考資料](../references/git.md)、本リポジトリの独自の内容に適用されるライセンスは [LICENSE](../LICENSE) をご覧ください。外部資料の権利はそれぞれの著作者に帰属します。
 
 - [OpenAI · Agent Skills](https://learn.chatgpt.com/docs/build-skills)
 - [OpenAI · Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)

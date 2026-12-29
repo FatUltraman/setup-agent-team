@@ -1,11 +1,11 @@
 ---
 name: setup-agent-team
-description: Set up or update a project-scoped Codex AI development team with separate implementation and verification roles and a workflow that improves through measured changes. Use for new projects, onboarding existing projects, or updating an installed team workflow.
+description: Set up or update a project-scoped Codex AI development team with separate implementation and verification roles, optional local Git commits, and a workflow that improves through measured changes. Use for new projects, onboarding existing projects, or updating an installed team workflow.
 ---
 
 # Setup Agent Team
 
-Workflow version: 1.0.0
+Workflow version: 1.1.0
 
 ## Mission
 
@@ -22,9 +22,19 @@ In an existing project with no `TASK`, finish onboarding and stop at `READY FOR 
 
 ## Preflight
 
-1. Inspect Git status where applicable, project instructions, development tools, and test entry points. Protect existing changes. If required edits overlap user work, explain the conflict and stop before overwriting anything.
+1. Inspect project instructions, repository status where available, development tools, and test entry points. Protect existing changes. If required edits overlap user work, explain the conflict and stop before overwriting anything.
 2. Check what the current Codex client supports. Do not claim a particular model, subagents, worktrees, or Persistent mode are active unless verified.
 3. Keep permissions unchanged. Without user authorization, do not change global configuration, install dependencies, use credentials, make network calls, commit, push, or deploy. Never delete, reset, or clean the user's files.
+
+## Local Git
+
+Check Git availability before changing project files during setup or updates.
+
+- If Git is unavailable, tell the user once and continue without Git. Do not offer installation, install Git, or create a substitute. Preserve any prior choice.
+- If the user opted out, continue without Git writes.
+- Only if Git is available and the user has not opted out, read and follow this skill's [Git reference](references/git.md). If missing, report the incomplete installation and skip Git writes.
+
+Keep project instructions self-contained. Include only the applicable daily rules or a brief note that Git is inactive. Routine work must not depend on this skill or its files.
 
 ## Existing Projects
 
@@ -36,7 +46,7 @@ Do not redesign the project, refactor code, or revisit settled decisions as part
 
 ## Setup
 
-Create or minimally extend `AGENTS.md` with project entry points, build and test commands, delegation rules, and the definition of done.
+Create or minimally extend `AGENTS.md` with project entry points, build and test commands, delegation rules, the applicable local Git rules, and the definition of done.
 Keep it short and preserve existing instructions. Put the full workflow in `docs/agent-team.md`.
 
 Create three standalone TOML files under `.codex/agents/`. Each must define `name`, `description`, and `developer_instructions` using the roles below.
@@ -69,10 +79,11 @@ If subagents are unavailable, explicitly label any sequential fallback. Role ins
 3. Give the Builder the scoped task and acceptance criteria. Use one implementation writer. Do not create worktrees by default.
 4. Give the Verifier the baseline, original task, criteria, and actual changed files, including relevant untracked additions. Withhold the Builder's verdict. Verify independently through the entry point the user actually uses.
 5. If a required check fails, allow one repair, then repeat the same checks. If a required check still fails or cannot run, stop and report why.
+6. If local commits are enabled, follow the project's Git rules after verification passes.
 
 ## Starter Demo
 
-Only in a new, empty project with no `TASK`, build a local release notes formatter using an available runtime and no new dependencies.
+Run the demo only in a new project that was empty before setup, with no `TASK` and no request to skip it. Build a local release notes formatter using an available runtime and no new dependencies.
 
 Input version: `1.2.0`. Ordered entries: `["Fix export", "Починка ✨"]`.
 
@@ -119,12 +130,13 @@ docs/agent-team.md
 RUN.md
 ```
 
-In `docs/agent-team.md`, include the workflow version, how to use the team, role boundaries, project context, the full Run and Improve procedures, a reusable task example, and troubleshooting guidance.
+In `docs/agent-team.md`, include the workflow version, how to use the team, role boundaries, project context, the local Git policy and scope of authorization, the full Run and Improve procedures, a reusable task example, and troubleshooting guidance.
 
-In `RUN.md`, briefly record the starting state, roles actually used, changed files, commands, observed results, and checks not run.
+In `RUN.md`, briefly record the starting state, roles actually used, changed files, commands, observed results, and checks not run. When applicable, record the commit ID or why no commit was made.
 
 End the report with:
 
 `Status | Evidence | Proposed improvement | One next action`
 
+In `Evidence`, distinguish verification results from Git outcomes when applicable. If a required commit failed, report `PARTIAL` or `BLOCKED`.
 Use `PASS` only if every required check actually ran and passed. Otherwise use `PARTIAL`, `BLOCKED`, or `READY FOR TASK` as appropriate.

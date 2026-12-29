@@ -4,7 +4,7 @@
 
 **简体中文** · [English](./readmes/README.en.md) · [日本語](./readmes/README.ja.md) · [Русский](./readmes/README.ru.md) · [한국어](./readmes/README.ko.md)
 
-![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.0.0](https://img.shields.io/badge/Workflow-1.0.0-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
+![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.1.0](https://img.shields.io/badge/Workflow-1.1.0-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
 
 让 Codex 把读项目、写代码和验收分给不同的代理。你只和主会话交流。
 
@@ -38,7 +38,7 @@
 ```text
 请从 https://github.com/FatUltraman/setup-agent-team
 安装用户级 Skill setup-agent-team，供所有项目使用。
-检查安装结果，暂不在任何项目中初始化团队。
+请确认 SKILL.md 和 references/git.md 均已安装，暂不在任何项目中初始化团队。
 ```
 
 ### 用 Git 安装
@@ -51,14 +51,21 @@ git clone https://github.com/FatUltraman/setup-agent-team.git "$HOME/.agents/ski
 
 ### 手动安装
 
-打开 [SKILL.md](./SKILL.md)，下载原始文件并保存到下表中的位置。缺少的目录可以自行创建。
+从 [Releases](https://github.com/FatUltraman/setup-agent-team/releases) 下载 v1.1.0 或更高版本的 `setup-agent-team.zip`。解压后，将整个 `setup-agent-team` 文件夹放到下表所示位置。如果没有安装包，也可以按下面的目录结构分别保存 [SKILL.md](./SKILL.md) 和 [references/git.md](./references/git.md)。
 
-| 系统 | 文件位置 |
+| 系统 | 安装后的文件夹 |
 | --- | --- |
-| Windows | `%USERPROFILE%\.agents\skills\setup-agent-team\SKILL.md` |
-| macOS / Linux | `~/.agents/skills/setup-agent-team/SKILL.md` |
+| Windows | `%USERPROFILE%\.agents\skills\setup-agent-team` |
+| macOS / Linux | `~/.agents/skills/setup-agent-team` |
 
-Skill 只用到这一份英文指令，无需另装 Python 或 Node.js。具体开发任务仍需项目自己的运行环境。
+```text
+setup-agent-team/
+├── SKILL.md
+└── references/
+    └── git.md
+```
+
+Git 规则仅在需要时读取。安装 Skill 无需额外安装 Python 或 Node.js，开发任务仍需项目自己的运行环境。
 
 在 Codex 输入框里键入 `$setup-agent-team`，确认能选到它。看不到时可重启 Codex。已装过同名 Skill 的用户请先检查原安装位置，避免出现两个同名条目。详见 [Codex Skills 文档](https://learn.chatgpt.com/docs/build-skills)。
 
@@ -244,6 +251,10 @@ Builder 负责实现，不能擅自修改验收标准或独立测试数据。Ver
 | `docs/agent-team.md` | 工作手册、版本、项目背景和交接信息 |
 | `RUN.md` | 实际参与的角色、命令、结果及未执行的检查 |
 
+初始化和更新时，团队会检查 Git 是否可用。没有 Git 时会提示一次并继续，不会要求安装。若要启用本地版本管理，团队会先征得你的同意。已有项目还没有提交历史时，团队会先保存接入前的版本。如果仓库里已有未提交的修改，会先请你决定如何处理。
+
+启用后，主会话会分别提交通过检查的团队配置、工作流更新和独立任务，不会自动推送到 GitHub。`RUN.md` 默认留在本地，已由 Git 跟踪的文件保留原有规则。
+
 各项目独立维护。提交到公开仓库前，请检查交接文档和执行记录，移除凭据、客户资料和内部路径。
 
 ## 更新
@@ -254,7 +265,7 @@ Builder 负责实现，不能擅自修改验收标准或独立测试数据。Ver
 git -C "$HOME/.agents/skills/setup-agent-team" pull --ff-only
 ```
 
-手动安装的用户可以下载新版 [SKILL.md](./SKILL.md)，比较差异后再更新。
+手动升级时，请把同一版本的 `SKILL.md` 和 `references/git.md` 放入原安装目录，保留本地定制。从 v1.0.0 升级时需要新增 `references` 子目录。
 
 **再选择要升级的项目。** 更新本地 Skill 不会自动改动已接入的项目。打开需要升级的项目，发送下面这段话。
 
@@ -320,7 +331,7 @@ Skill 要求保留已有指令并做必要补充。所需修改与未完成的�
 
 团队分工、独立验收和改进试验参考了 [@beamnxw 的 Agent Engineering 提示词](https://x.com/beamnxw/status/2134315211058282628)。本项目将工作流整理成可重用的 Codex Skill，并补充已有项目交接和增量更新。
 
-完整指令见 [SKILL.md](./SKILL.md)。本仓库原创内容的许可见 [LICENSE](./LICENSE)，外部参考资料由各自作者提供。
+完整指令见 [SKILL.md](./SKILL.md) 和 [Git 参考文件](./references/git.md)。本仓库原创内容的许可见 [LICENSE](./LICENSE)，外部参考资料由各自作者提供。
 
 - [OpenAI · Agent Skills](https://learn.chatgpt.com/docs/build-skills)
 - [OpenAI · Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
