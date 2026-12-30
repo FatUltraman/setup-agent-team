@@ -4,11 +4,11 @@
 
 [简体中文](../README.md) · [English](./README.en.md) · **日本語** · [Русский](./README.ru.md) · [한국어](./README.ko.md)
 
-![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.1.0](https://img.shields.io/badge/Workflow-1.1.0-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
+![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.1.1](https://img.shields.io/badge/Workflow-1.1.1-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
 
 コードの調査、実装、検証をそれぞれ別の Codex エージェントに任せます。あなたがやり取りするのはメインのチャットだけです。
 
-[インストール](#インストール) · [新規プロジェクト](#新規プロジェクト) · [既存プロジェクト](#既存プロジェクト) · [仕組み](#仕組み) · [更新](#更新)
+[インストール](#インストール) · [新規プロジェクト](#新規プロジェクト) · [既存プロジェクト](#既存プロジェクト) · [進捗の記録と再開](#進捗の記録と再開) · [仕組み](#仕組み) · [更新](#更新)
 
 ## Vue を検索したのに、なぜ React の結果に戻る？
 
@@ -51,7 +51,7 @@ git clone https://github.com/FatUltraman/setup-agent-team.git "$HOME/.agents/ski
 
 ### 手動でインストールする
 
-[Releases](https://github.com/FatUltraman/setup-agent-team/releases) から v1.1.0 以降の `setup-agent-team.zip` をダウンロードし、展開した `setup-agent-team` フォルダーを下表の場所に配置します。パッケージがない場合は、[SKILL.md](../SKILL.md) と [references/git.md](../references/git.md) を下記の構成で保存してください。
+[Releases](https://github.com/FatUltraman/setup-agent-team/releases) から v1.1.1 以降の `setup-agent-team.zip` をダウンロードし、展開した `setup-agent-team` フォルダーを下表の場所に配置します。パッケージがない場合は、[SKILL.md](../SKILL.md) と [references/git.md](../references/git.md) を下記の構成で保存してください。
 
 | OS | インストール後のフォルダー |
 | --- | --- |
@@ -188,6 +188,26 @@ team_verifier に検索画面から今回の修正を独立して検証しても
 React で検索し、リクエストが送信されたら Vue に切り替えてください。
 Vue の応答を先に、React の応答を後に返してください。
 各応答の後に画面に何が表示されたかと、実施できなかった確認項目を報告してください。
+```
+
+## 進捗の記録と再開
+
+**同じ作業は今のチャットで続けられます。** コンテキストの圧縮後に情報が足りない場合は、引き継ぎメモを確認します。次の工程に移るときは、進捗を記録して同じプロジェクトフォルダーで新しいチャットを開けます。
+
+作業の節目や重要な決定の確定時、または記録を依頼したときに、メインチャットが `docs/agent-team.md` の変更箇所だけを更新します。再開時は必要に応じてコード、利用可能な Git の状態、`RUN.md` を確認します。会話全体は保存しません。圧縮の予告も不要です。
+
+既存プロジェクトでは先にワークフローを一度[更新](#更新)してください。以後はスキルを呼び直さず、次のように依頼できます。
+
+**今のチャットで記録**
+
+```text
+決定事項、見送った案、残作業、次の手順を引き継ぎメモに反映してください。実装やコミットはしないでください。
+```
+
+**新しいチャットや圧縮後に再開**
+
+```text
+引き継ぎメモと現在のコードを照合し、前回の進捗、未解決の点、次の手順を教えてください。確認するまで読み取り専用でお願いします。
 ```
 
 ## 仕組み

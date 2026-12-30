@@ -4,11 +4,11 @@
 
 [简体中文](../README.md) · [English](./README.en.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · **한국어**
 
-![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.1.0](https://img.shields.io/badge/Workflow-1.1.0-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
+![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.1.1](https://img.shields.io/badge/Workflow-1.1.1-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
 
 Codex에서 코드 조사, 구현, 검증을 서로 다른 에이전트에게 맡길 수 있습니다. 사용자는 메인 채팅 하나에서 팀과 대화합니다.
 
-[설치](#설치) · [새 프로젝트](#새-프로젝트) · [기존 프로젝트](#기존-프로젝트) · [작동 방식](#작동-방식) · [업데이트](#업데이트)
+[설치](#설치) · [새 프로젝트](#새-프로젝트) · [기존 프로젝트](#기존-프로젝트) · [진행 상황 기록과 복원](#진행-상황-기록과-복원) · [작동 방식](#작동-방식) · [업데이트](#업데이트)
 
 ## Vue를 검색했는데 왜 다시 React 결과가 나올까요?
 
@@ -51,7 +51,7 @@ git clone https://github.com/FatUltraman/setup-agent-team.git "$HOME/.agents/ski
 
 ### 직접 설치하기
 
-[Releases](https://github.com/FatUltraman/setup-agent-team/releases)에서 v1.1.0 이상의 `setup-agent-team.zip`을 다운로드하세요. 압축을 풀고 `setup-agent-team` 폴더 전체를 아래 표의 위치에 두세요. 설치 패키지가 없으면 [SKILL.md](../SKILL.md)와 [references/git.md](../references/git.md)를 아래 구조에 맞춰 저장하세요.
+[Releases](https://github.com/FatUltraman/setup-agent-team/releases)에서 v1.1.1 이상의 `setup-agent-team.zip`을 다운로드하세요. 압축을 풀고 `setup-agent-team` 폴더 전체를 아래 표의 위치에 두세요. 설치 패키지가 없으면 [SKILL.md](../SKILL.md)와 [references/git.md](../references/git.md)를 아래 구조에 맞춰 저장하세요.
 
 | 운영체제 | 설치 후 폴더 위치 |
 | --- | --- |
@@ -188,6 +188,26 @@ team_verifier에게 검색 화면에서 이번 수정 사항을 독립적으로 
 React를 검색하고 요청이 전송되면 Vue로 바꿔 주세요.
 Vue 응답이 먼저 도착하고 React 응답이 나중에 도착하도록 해 주세요.
 각 응답이 도착한 뒤 화면에 표시된 내용과 실행하지 못한 검사를 알려 주세요.
+```
+
+## 진행 상황 기록과 복원
+
+**같은 작업이라면 기존 채팅에서 계속 진행해도 됩니다.** 대화 내용이 압축된 뒤 정보가 부족하면 팀이 인수인계 기록을 확인합니다. 다음 단계로 넘어갈 때는 진행 상황을 기록하고 같은 프로젝트 폴더에서 새 채팅을 열 수 있습니다.
+
+주요 작업을 마치거나 중요한 결정을 확정하거나 기록을 요청하면 메인 채팅에서 `docs/agent-team.md`의 변경된 내용만 갱신합니다. 작업을 재개할 때는 필요에 따라 코드와 `RUN.md`를 살펴보고 Git을 사용할 수 있으면 상태도 확인합니다. 전체 대화를 저장하지 않으며 압축 예고가 없어도 작동합니다.
+
+기존 프로젝트는 먼저 워크플로를 한 번 [업데이트](#업데이트)하세요. 이후에는 스킬을 다시 호출하지 않고 아래와 같이 요청하면 됩니다.
+
+**기존 채팅에서 기록하기**
+
+```text
+결정 사항, 제외한 방안, 남은 작업과 다음 단계를 인수인계 기록에 반영해 주세요. 구현하거나 커밋하지 마세요.
+```
+
+**새 채팅이나 압축 후에 이어 가기**
+
+```text
+인수인계 기록과 현재 코드를 대조해 이전 진행 상황, 미해결 사항과 다음 단계를 알려 주세요. 제가 확인할 때까지 파일을 수정하지 마세요.
 ```
 
 ## 작동 방식

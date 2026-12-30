@@ -5,7 +5,7 @@ description: Set up or update a project-scoped Codex AI development team with se
 
 # Setup Agent Team
 
-Workflow version: 1.1.0
+Workflow version: 1.1.1
 
 ## Mission
 
@@ -71,6 +71,14 @@ The main session acts as Lead. Understand the request, delegate work, coordinate
 In `AGENTS.md`, explicitly instruct the Lead to delegate to the named subagents according to the Run workflow below for subsequent development tasks.
 If the client has not loaded the new roles, provide one exact prompt for a fresh session. Do not claim those roles ran.
 If subagents are unavailable, explicitly label any sequential fallback. Role instructions do not create separate security boundaries.
+
+## Handoff and recovery
+
+During setup and updates, put these rules in the project's `AGENTS.md` so the Lead can use them without invoking this skill again. Keep a short current handoff in `docs/agent-team.md`.
+
+- After a milestone, a confirmed decision, or a request to sync progress, update only changed facts before any related commit. Capture the goal, confirmed decisions and rejected options, completed and pending work, open questions, and next step. Link to evidence in `RUN.md` or project files. Preserve history and skip unchanged entries.
+- On resuming work in a new chat or when context is missing (including after compaction), read the handoff first. Check relevant code, Git status if available, and only the necessary run records. If notes are missing or stale, flag uncertainty and resolve material conflicts before acting. Do not assume access to previous chats.
+- Respect read-only requests. A progress sync alone does not authorize implementation, a Git commit, or a push. Do not wait for a compaction warning or reread full logs every turn.
 
 ## Run
 

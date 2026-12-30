@@ -4,11 +4,11 @@
 
 **简体中文** · [English](./readmes/README.en.md) · [日本語](./readmes/README.ja.md) · [Русский](./readmes/README.ru.md) · [한국어](./readmes/README.ko.md)
 
-![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.1.0](https://img.shields.io/badge/Workflow-1.1.0-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
+![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.1.1](https://img.shields.io/badge/Workflow-1.1.1-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
 
 让 Codex 把读项目、写代码和验收分给不同的代理。你只和主会话交流。
 
-[安装](#安装) · [新项目怎么用](#新项目怎么用) · [已有项目怎么用](#已有项目怎么用) · [工作原理](#工作原理) · [更新](#更新)
+[安装](#安装) · [新项目怎么用](#新项目怎么用) · [已有项目怎么用](#已有项目怎么用) · [进度同步与恢复](#进度同步与恢复) · [工作原理](#工作原理) · [更新](#更新)
 
 ## 搜的是 Vue，为什么结果又变回了 React？
 
@@ -51,7 +51,7 @@ git clone https://github.com/FatUltraman/setup-agent-team.git "$HOME/.agents/ski
 
 ### 手动安装
 
-从 [Releases](https://github.com/FatUltraman/setup-agent-team/releases) 下载 v1.1.0 或更高版本的 `setup-agent-team.zip`。解压后，将整个 `setup-agent-team` 文件夹放到下表所示位置。如果没有安装包，也可以按下面的目录结构分别保存 [SKILL.md](./SKILL.md) 和 [references/git.md](./references/git.md)。
+从 [Releases](https://github.com/FatUltraman/setup-agent-team/releases) 下载 v1.1.1 或更高版本的 `setup-agent-team.zip`。解压后，将整个 `setup-agent-team` 文件夹放到下表所示位置。如果没有安装包，也可以按下面的目录结构分别保存 [SKILL.md](./SKILL.md) 和 [references/git.md](./references/git.md)。
 
 | 系统 | 安装后的文件夹 |
 | --- | --- |
@@ -186,6 +186,26 @@ $setup-agent-team
 请让 team_verifier 从搜索页面独立验收这次修复。
 先搜 React，等请求发出后改搜 Vue。让 Vue 先返回，React 最后返回。
 记录两次响应到达后页面分别显示了什么，列出未能执行的检查。
+```
+
+## 进度同步与恢复
+
+**同一项任务可以继续在原会话聊。** 上下文压缩后，如果发现缺少信息，团队会先查交接记录。切换开发阶段时，可以同步进度，再在同一项目目录新建会话。
+
+完成重要任务、确认关键决策或收到同步请求时，主会话只更新 `docs/agent-team.md` 中有变化的内容。恢复时按需核对代码、Git 状态和 `RUN.md`。这不会保存完整聊天，也不依赖提前收到压缩提醒。
+
+已有项目请先按[更新](#更新)章节升级一次项目工作流。之后直接发送下面的提示词，无需重复调用 Skill。
+
+**原会话中同步**
+
+```text
+同步当前进度，记下已确认和否决的方案、未完成事项和下一步。只更新交接记录，不写业务代码，不提交。
+```
+
+**新会话或压缩后恢复**
+
+```text
+请从交接记录恢复进度，核对当前代码，说明上次做到哪里、还有哪些疑问、下一步做什么。先只读，等我确认。
 ```
 
 ## 工作原理

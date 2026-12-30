@@ -4,11 +4,11 @@
 
 [简体中文](../README.md) · **English** · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [한국어](./README.ko.md)
 
-![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.1.0](https://img.shields.io/badge/Workflow-1.1.0-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
+![Codex Skill](https://img.shields.io/badge/Codex-Skill-20252b) ![Workflow 1.1.1](https://img.shields.io/badge/Workflow-1.1.1-2563eb) ![English instructions](https://img.shields.io/badge/SKILL.md-English-147d64)
 
 Give code exploration, implementation, and verification to different Codex agents. You work with one main chat.
 
-[Install](#install) · [New projects](#new-projects) · [Existing projects](#existing-projects) · [How it works](#how-it-works) · [Update](#update)
+[Install](#install) · [New projects](#new-projects) · [Existing projects](#existing-projects) · [Save and resume progress](#save-and-resume-progress) · [How it works](#how-it-works) · [Update](#update)
 
 ## Why do React results show up when I search for Vue?
 
@@ -51,7 +51,7 @@ git clone https://github.com/FatUltraman/setup-agent-team.git "$HOME/.agents/ski
 
 ### Install manually
 
-Download `setup-agent-team.zip` from [Releases](https://github.com/FatUltraman/setup-agent-team/releases) for v1.1.0 or later. Extract the entire `setup-agent-team` folder to the location shown below. If the package is unavailable, save [SKILL.md](../SKILL.md) and [references/git.md](../references/git.md) using the same layout.
+Download `setup-agent-team.zip` from [Releases](https://github.com/FatUltraman/setup-agent-team/releases) for v1.1.1 or later. Extract the entire `setup-agent-team` folder to the location shown below. If the package is unavailable, save [SKILL.md](../SKILL.md) and [references/git.md](../references/git.md) using the same layout.
 
 | System | Installed folder |
 | --- | --- |
@@ -188,6 +188,26 @@ Ask team_verifier to verify the fix independently through the search page.
 Search for React. Once the request goes out, switch to Vue.
 Return the Vue response first and the React response last.
 Report what the page showed after each response and which checks you couldn't run.
+```
+
+## Save and resume progress
+
+**Stay in the same chat while working on the same task.** If context is missing after compaction, the team checks the handoff. When switching phases, save progress and open a new chat in the same project folder.
+
+After a milestone, a confirmed decision, or a sync request, the Lead updates only changed facts in `docs/agent-team.md`. On resuming, the team checks relevant code, Git status if available, and `RUN.md` as needed. This saves decisions and progress without copying the whole chat or relying on advance notice of compaction.
+
+For existing projects, [update](#update) the project workflow once. Then use these prompts directly without invoking the skill again.
+
+**Save in the current chat**
+
+```text
+Save our progress, including decisions, rejected options, unfinished work, and the next step. Only update the handoff. Do not implement or commit anything.
+```
+
+**Resume in a new chat or after compaction**
+
+```text
+Resume from the handoff. Check the current code and summarize where we stopped, open questions, and the next step. Stay read-only until I confirm.
 ```
 
 ## How it works
