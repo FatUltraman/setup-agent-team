@@ -359,3 +359,13 @@ See [SKILL.md](../SKILL.md) and the [Git reference](../references/git.md) for th
 - [OpenAI · Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 - [OpenAI · AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 - [OpenAI · Harness Engineering](https://openai.com/index/harness-engineering/)
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=fatultraman%2Fsetup-agent-team&amp;type=date&amp;legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=fatultraman/setup-agent-team&amp;type=date&amp;theme=dark&amp;legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=fatultraman/setup-agent-team&amp;type=date&amp;legend=top-left" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=fatultraman/setup-agent-team&amp;type=date&amp;legend=top-left" />
+  </picture>
+</a>
